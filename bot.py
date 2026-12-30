@@ -26,7 +26,7 @@ waiting_for_video = {}
 
 @bot.message_handler(commands=["start"])
 def start(message):
-    bot.reply_to(message, "🎬 Salom! Kino nomini yozing.")
+    bot.reply_to(message, "🎌 Salom! Anime nomini yozing.")
 
 @bot.message_handler(commands=["add"])
 def add(message):
@@ -34,7 +34,7 @@ def add(message):
         bot.reply_to(message, "Bu buyruq faqat admin uchun.")
         return
     waiting_for_title.add(message.chat.id)
-    bot.reply_to(message, "Kino nomini yuboring.")
+    bot.reply_to(message, "Anime nomini yuboring.")
 
 @bot.message_handler(commands=["cancel"])
 def cancel(message):
@@ -47,12 +47,12 @@ def get_title(message):
     title = message.text.strip()
     waiting_for_title.discard(message.chat.id)
     waiting_for_video[message.chat.id] = title
-    bot.reply_to(message, "Endi shu kinoning videosini yuboring.")
+    bot.reply_to(message, "Endi shu animeni videosini yuboring.")
 
 @bot.message_handler(content_types=["video"])
 def save_video(message):
     if message.from_user.id != ADMIN_ID:
-        bot.reply_to(message, "Kino qo‘shish faqat admin uchun.")
+        bot.reply_to(message, "Anime qo‘shish faqat admin uchun.")
         return
 
     title = waiting_for_video.get(message.chat.id)
@@ -66,7 +66,7 @@ def save_video(message):
     )
     db.commit()
     waiting_for_video.pop(message.chat.id, None)
-    bot.reply_to(message, "✅ Kino saqlandi!")
+    bot.reply_to(message, "✅ Anime saqlandi!")
 
 @bot.message_handler(func=lambda m: bool(m.text) and not m.text.startswith("/"))
 def search_movie(message):
@@ -79,7 +79,7 @@ def search_movie(message):
     if row:
         bot.send_video(message.chat.id, row[0], caption="🎬 Mana siz so‘ragan kino!")
     else:
-        bot.reply_to(message, "❌ Kino topilmadi.")
+        bot.reply_to(message, "❌ Anime topilmadi.")
 
 bot.infinity_polling() import os
 import sqlite3
@@ -109,7 +109,7 @@ waiting_for_video = {}
 
 @bot.message_handler(commands=["start"])
 def start(message):
-    bot.reply_to(message, "🎬 Salom! Kino nomini yozing.")
+    bot.reply_to(message, "🎌 Salom! Anime nomini yozing.")
 
 @bot.message_handler(commands=["add"])
 def add(message):
@@ -117,7 +117,7 @@ def add(message):
         bot.reply_to(message, "Bu buyruq faqat admin uchun.")
         return
     waiting_for_title.add(message.chat.id)
-    bot.reply_to(message, "Kino nomini yuboring.")
+    bot.reply_to(message, "Anime nomini yuboring.")
 
 @bot.message_handler(commands=["cancel"])
 def cancel(message):
@@ -130,12 +130,12 @@ def get_title(message):
     title = message.text.strip()
     waiting_for_title.discard(message.chat.id)
     waiting_for_video[message.chat.id] = title
-    bot.reply_to(message, "Endi shu kinoning videosini yuboring.")
+    bot.reply_to(message, "Endi shu Anime videosini yuboring.")
 
 @bot.message_handler(content_types=["video"])
 def save_video(message):
     if message.from_user.id != ADMIN_ID:
-        bot.reply_to(message, "Kino qo‘shish faqat admin uchun.")
+        bot.reply_to(message, "Anime qo‘shish faqat admin uchun.")
         return
 
     title = waiting_for_video.get(message.chat.id)
@@ -149,7 +149,7 @@ def save_video(message):
     )
     db.commit()
     waiting_for_video.pop(message.chat.id, None)
-    bot.reply_to(message, "✅ Kino saqlandi!")
+    bot.reply_to(message, "✅ Anime saqlandi!")
 
 @bot.message_handler(func=lambda m: bool(m.text) and not m.text.startswith("/"))
 def search_movie(message):
@@ -160,8 +160,8 @@ def search_movie(message):
     row = cur.fetchone()
 
     if row:
-        bot.send_video(message.chat.id, row[0], caption="🎬 Mana siz so‘ragan kino!")
+        bot.send_video(message.chat.id, row[0], caption="🎌 Mana siz soragan anime")
     else:
-        bot.reply_to(message, "❌ Kino topilmadi.")
+        bot.reply_to(message, "❌ Anime topilmadi.")
 
 bot.infinity_polling()
